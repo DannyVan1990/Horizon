@@ -1,213 +1,243 @@
 {
   "ai": {
-    "provider": "deepseek",
-    "model": "deepseek-v4-flash",
-    "base_url": "https://api.deepseek.com",
-    "api_key_env": "DEEPSEEK_API_KEY",
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_key_env": "GOOGLE_API_KEY",
     "temperature": 0.3,
-    "max_tokens": 8192,
-    "throttle_sec": 1,
-    "languages": [
-      "zh",
-      "en"
-    ],
-    "analysis_concurrency": 5,
-    "enrichment_concurrency": 5
+    "max_tokens": 4096,
+    "throttle_sec": 4,
+    "analysis_concurrency": 1,
+    "enrichment_concurrency": 1,
+    "languages": ["zh", "en"]
   },
   "processing": {
     "profiles_dir": "profiles",
     "default_profile": "tech-news",
     "profile_settings": {
       "tech-news": {
-        "threshold": 7.0,
+        "threshold": 6.5,
         "topic_dedup": true
       },
-      "tech-blog": {
-        "threshold": 4.0,
-        "topic_dedup": false
+      "ai-creator": {
+        "threshold": 6.5,
+        "topic_dedup": true
       },
-      "finance-news": {
-        "threshold": 7.0,
+      "medical-news": {
+        "threshold": 6.5,
+        "topic_dedup": true
+      },
+      "ui-design": {
+        "threshold": 6.5,
         "topic_dedup": true
       }
     }
   },
+  "display": {
+    "icon_style": "emoji"
+  },
+  "email": {
+    "enabled": false,
+    "smtp_server": "smtp.qq.com",
+    "smtp_port": 465,
+    "imap_server": "imap.qq.com",
+    "imap_port": 993,
+    "email_address": "",
+    "sender_name": "Horizon Daily",
+    "subscribe_keyword": "SUBSCRIBE",
+    "unsubscribe_keyword": "UNSUBSCRIBE"
+  },
   "sources": {
     "github": [
       {
-        "type": "user_events",
-        "username": "karpathy",
+        "type": "repo_releases",
+        "owner": "ollama",
+        "repo": "ollama",
         "enabled": true,
-        "profile": "tech-news"
+        "category": "ai-infra",
+        "profile": "ai-creator"
       },
       {
         "type": "repo_releases",
         "owner": "vllm-project",
         "repo": "vllm",
         "enabled": true,
-        "profile": "tech-news"
-      },
-      {
-        "type": "repo_releases",
-        "owner": "sgl-project",
-        "repo": "sglang",
-        "enabled": true,
-        "profile": "tech-news"
-      },
-      {
-        "type": "repo_releases",
-        "owner": "triton-lang",
-        "repo": "triton",
-        "enabled": true,
-        "profile": "tech-news"
+        "category": "ai-infra",
+        "profile": "ai-creator"
       }
     ],
     "hackernews": {
       "enabled": true,
-      "fetch_top_stories": 30,
-      "min_score": 150,
+      "fetch_top_stories": 15,
+      "min_score": 100,
+      "category": "tech",
       "profile": "tech-news"
     },
     "rss": [
       {
+        "name": "Ars Technica",
+        "url": "https://feeds.arstechnica.com/arstechnica/technology-lab",
+        "enabled": true,
+        "category": "tech",
+        "profile": "tech-news"
+      },
+      {
+        "name": "Lobsters",
+        "url": "https://lobste.rs/rss",
+        "enabled": true,
+        "category": "tech",
+        "profile": "tech-news"
+      },
+      {
         "name": "Simon Willison",
         "url": "https://simonwillison.net/atom/everything/",
         "enabled": true,
-        "category": "ai-tools",
+        "category": "tech",
         "profile": "tech-news"
       },
       {
-        "name": "vLLM Blog",
-        "url": "https://vllm.ai/blog/rss.xml",
+        "name": "Hugging Face Blog",
+        "url": "https://huggingface.co/blog/feed.xml",
         "enabled": true,
-        "category": "llm-inference",
-        "profile": "tech-blog",
-        "content_extractor": "trafilatura"
+        "category": "ai",
+        "profile": "ai-creator"
       },
       {
-        "name": "Sean Goedecke",
-        "url": "https://www.seangoedecke.com/rss.xml",
+        "name": "MarkTechPost",
+        "url": "https://www.marktechpost.com/feed/",
         "enabled": true,
-        "category": "software-engineering",
-        "profile": "tech-blog",
-        "content_extractor": "trafilatura"
+        "category": "ai",
+        "profile": "ai-creator"
       },
       {
-        "name": "CNBC Finance",
-        "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664",
+        "name": "STAT News",
+        "url": "https://www.statnews.com/feed/",
         "enabled": true,
-        "category": "finance",
-        "profile": "finance-news",
-        "content_extractor": "trafilatura"
+        "category": "medical",
+        "profile": "medical-news"
       },
       {
-        "name": "GitHub Trending - Daily",
-        "url": "https://mshibanami.github.io/GitHubTrendingRSS/daily/all.xml",
+        "name": "FDA Press Announcements",
+        "url": "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/press-releases/rss.xml",
         "enabled": true,
-        "category": "github-trending",
-        "profile": "tech-news"
+        "category": "medical",
+        "profile": "medical-news"
       },
       {
-        "name": "Semianalysis",
-        "url": "https://newsletter.semianalysis.com/feed",
+        "name": "MedCity News",
+        "url": "https://medcitynews.com/feed/",
         "enabled": true,
-        "category": "semiconductors",
-        "profile": "tech-news"
+        "category": "medical",
+        "profile": "medical-news"
       },
       {
-        "name": "LWN.net",
-        "url": "https://lwn.net/headlines/full_text?key=${LWN_KEY}",
+        "name": "CSS-Tricks",
+        "url": "https://css-tricks.com/feed/",
         "enabled": true,
-        "category": "linux-kernel",
-        "profile": "tech-news"
+        "category": "ui-design",
+        "profile": "ui-design"
+      },
+      {
+        "name": "Nielsen Norman Group",
+        "url": "https://www.nngroup.com/feed/rss/",
+        "enabled": true,
+        "category": "ui-design",
+        "profile": "ui-design"
+      },
+      {
+        "name": "Sidebar.io",
+        "url": "https://sidebar.io/feed.xml",
+        "enabled": true,
+        "category": "ui-design",
+        "profile": "ui-design"
+      },
+      {
+        "name": "UX Collective",
+        "url": "https://uxdesign.cc/feed",
+        "enabled": true,
+        "category": "ui-design",
+        "profile": "ui-design"
       }
     ],
     "reddit": {
-      "enabled": true,
-      "subreddits": [
-        {
-          "subreddit": "MachineLearning",
-          "enabled": true,
-          "sort": "hot",
-          "time_filter": "day",
-          "fetch_limit": 10,
-          "min_score": 60,
-          "profile": "tech-news"
-        },
-        {
-          "subreddit": "LocalLLaMA",
-          "enabled": true,
-          "sort": "hot",
-          "time_filter": "day",
-          "fetch_limit": 10,
-          "min_score": 60,
-          "profile": "tech-news"
-        }
-      ],
+      "enabled": false,
+      "subreddits": [],
       "users": [],
-      "fetch_comments": 10
+      "fetch_comments": 0
+    },
+    "twitter": {
+      "enabled": false,
+      "users": [],
+      "keywords": [],
+      "fetch_limit": 0
+    },
+    "openbb": {
+      "enabled": false,
+      "watchlists": []
     },
     "telegram": {
-      "enabled": true,
-      "channels": [
-        {
-          "channel": "zaihuapd",
-          "enabled": true,
-          "fetch_limit": 20,
-          "profile": ["tech-news", "finance-news"]
-        }
-      ]
+      "enabled": false,
+      "channels": []
+    },
+    "gdelt": {
+      "enabled": false,
+      "query": ""
+    },
+    "google_news": {
+      "enabled": false,
+      "query": ""
     }
   },
   "collection": {
     "time_window_hours": 24
   },
   "digest": {
-    "max_items": null,
+    "max_items": 16,
+    "group_by": "profile",
     "profile_order": [
       "tech-news",
-      "tech-blog",
-      "finance-news"
+      "ai-creator",
+      "medical-news",
+      "ui-design"
     ],
-    "category_groups": {},
-    "default_group": "other",
-    "default_group_limit": null
-  },
-  "webhook": {
-    "enabled": true,
-    "url_env": "HORIZON_WEBHOOK_URL",
-    "delivery": "summary_and_items",
-    "overview_position": "last",
-    "platform": "feishu",
-    "layout": "collapsible",
-    "fallback_layout": "markdown",
-    "languages": [
-      "zh"
-    ],
-    "request_body": {
-      "msg_type": "interactive",
-      "card": {
-        "schema": "2.0",
-        "config": {
-          "wide_screen_mode": true
-        },
-        "header": {
-          "title": {
-            "tag": "plain_text",
-            "content": "#{message_title}"
-          },
-          "template": "blue"
-        },
-        "body": {
-          "elements": [
-            {
-              "tag": "markdown",
-              "content": "#{summary}"
-            }
-          ]
-        }
+    "category_groups": {
+      "tech": {
+        "name": "Tech",
+        "limit": 4,
+        "categories": ["tech-news"]
+      },
+      "ai": {
+        "name": "AI",
+        "limit": 4,
+        "categories": ["ai-creator"]
+      },
+      "medical": {
+        "name": "Medical & Healthcare",
+        "limit": 4,
+        "categories": ["medical-news"]
+      },
+      "ui-design": {
+        "name": "UI/UX Design",
+        "limit": 4,
+        "categories": ["ui-design"]
       }
     },
+    "default_group": "other",
+    "default_group_limit": 2
+  },
+  "webhook": {
+    "enabled": false,
+    "url_env": "HORIZON_WEBHOOK_URL",
+    "delivery": "summary",
+    "overview_position": "first",
+    "platform": "generic",
+    "layout": "markdown",
+    "fallback_layout": "markdown",
+    "languages": null,
     "headers": ""
+  },
+  "wechat": {
+    "enabled": false,
+    "languages": null,
+    "chunk_size": 4000
   }
 }

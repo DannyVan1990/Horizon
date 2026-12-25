@@ -1,0 +1,33 @@
+{
+  "id": "medical-news",
+  "name": "Medical & Healthcare",
+  "display_names": {
+    "zh": "医疗健康",
+    "en": "Medical & Healthcare"
+  },
+  "match": "match.md",
+  "analysis": "analysis.md",
+  "enrichment": {
+    "prompt": "enrichment.md",
+    "blocks": [
+      {
+        "id": "summary",
+        "type": "section",
+        "tools": [],
+        "primary": true
+      },
+      {
+        "id": "clinical_context",
+        "type": "section",
+        "tools": [],
+        "optional": true
+      },
+      {
+        "id": "impact",
+        "type": "section",
+        "tools": [],
+        "optional": true
+      }
+    ]
+  }
+}
