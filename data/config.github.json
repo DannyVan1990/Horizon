@@ -1,14 +1,17 @@
 {
   "ai": {
     "provider": "gemini",
-    "model": "gemini-3.8-flash",
+    "model": "gemini-3.5-flash-lite",
     "api_key_env": "GOOGLE_API_KEY",
     "temperature": 0.3,
     "max_tokens": 4096,
-    "throttle_sec": 4,
+    "throttle_sec": 1,
     "analysis_concurrency": 1,
     "enrichment_concurrency": 1,
-    "languages": ["zh", "en"]
+    "languages": [
+      "zh",
+      "en"
+    ]
   },
   "processing": {
     "profiles_dir": "profiles",
@@ -203,22 +206,30 @@
       "tech": {
         "name": "Tech",
         "limit": 4,
-        "categories": ["tech-news"]
+        "categories": [
+          "tech-news"
+        ]
       },
       "ai": {
         "name": "AI",
         "limit": 4,
-        "categories": ["ai-creator"]
+        "categories": [
+          "ai-creator"
+        ]
       },
       "medical": {
         "name": "Medical & Healthcare",
         "limit": 4,
-        "categories": ["medical-news"]
+        "categories": [
+          "medical-news"
+        ]
       },
       "ui-design": {
         "name": "UI/UX Design",
         "limit": 4,
-        "categories": ["ui-design"]
+        "categories": [
+          "ui-design"
+        ]
       }
     },
     "default_group": "other",
